@@ -284,6 +284,16 @@ bool delNode(struct point **list, int find_x, int find_y){
     return false;
 }
 
+bool clear(struct point **list) {
+    if (list == NULL || *list == NULL) {
+        return false;
+    }
+
+    while (delHead(list));
+
+    return true;
+}
+
 int main()
 {
     struct point *head = NULL;
