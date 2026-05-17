@@ -184,6 +184,25 @@ struct point * Find(struct point **list, int x, int y){
     return NULL;
 }
 
+bool delHead(struct point **list){
+    if (list == NULL || *list == NULL){
+        return false;
+    }
+
+    struct point *PtrHead = *list;
+
+    *list = (*list) -> next;
+
+    if (*list != NULL) {
+        (*list) -> previous = NULL;
+    }
+
+    free(PtrHead);
+    PtrHead = NULL;
+
+    return true;
+}
+
 int main()
 {
     struct point *head = NULL;
