@@ -141,6 +141,35 @@ struct point * addAfter(struct point **list, int find_x, int find_y, int val_x, 
     return NULL;
 }
 
+struct point * addBefore(struct point **list, int find_x, int find_y, int val_x, int val_y){
+    if (list == NULL || *list == NULL){
+        return NULL;
+    }
+
+    if ((*list)->x == find_x && (*list)->y == find_y) {
+          return addToHead(list, val_x, val_y);
+    }
+
+    struct point *current = NULL;
+    for (current = *list; current && (current->x != find_x || current->y != find_y); current = current->next);
+    if (current){
+        struct point *NewNode = (struct point*) malloc(sizeof(struct point));
+        if (NewNode == NULL){
+            return NULL;
+        }
+
+        NewNode -> x = val_x;
+        NewNode -> y = val_y;
+
+        NewNode -> previous = current -> previous;
+        (current -> previous) -> next = NewNode;
+        current -> previous = NewNode;
+        NewNode -> next = current;
+        return NewNode;
+    }
+    return NULL;
+}
+
 int main()
 {
     struct point *head = NULL;
