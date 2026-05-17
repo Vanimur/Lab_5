@@ -62,12 +62,12 @@ struct point * addToTail(struct point **list, int val_x, int val_y){
     return NewNode;
 }
 
-struct point * addAtPos(struct point **list, size_t Pos, int val_x, int val_y){
+struct point * addAtPos(struct point **list, size_t pos, int val_x, int val_y){
     if (list == NULL){
         return NULL;
     }
 
-    if (Pos == 0){
+    if (pos == 0){
         return addToHead(list, val_x, val_y);
     }
 
@@ -75,7 +75,7 @@ struct point * addAtPos(struct point **list, size_t Pos, int val_x, int val_y){
 
     struct point *current = *list;
     size_t NowPos = 0;
-    while ((NowPos < Pos) && (current -> next)){
+    while ((NowPos < pos) && (current -> next)){
         current = current -> next;
         NowPos++;
     }
@@ -88,14 +88,14 @@ struct point * addAtPos(struct point **list, size_t Pos, int val_x, int val_y){
     NewNode -> x = val_x;
     NewNode -> y = val_y;
 
-    if (NowPos + 1 == Pos && current->next == NULL) {
+    if (NowPos + 1 == pos && current->next == NULL) {
         current -> next = NewNode;
         NewNode -> next = NULL;
         NewNode -> previous = current;
         return NewNode;
     }
 
-    if (NowPos < Pos){
+    if (NowPos < pos){
         free(NewNode);
         NewNode = NULL;
         return NULL;
@@ -220,6 +220,40 @@ bool delTeil(struct point **list){
 
     free(current);
     current = NULL;
+    return true;
+}
+
+bool delPos(struct point **list, size_t pos){
+    if (list == NULL){
+        return false;
+    }
+
+    if (pos == 0){
+        return delHead(list);
+    }
+
+    if (*list == NULL) return false;
+
+    struct point *current = *list;
+    size_t NowPos = 0;
+    while ((NowPos < pos) && (current -> next)){
+        current = current -> next;
+        NowPos++;
+    }
+
+    if (NowPos < pos) return false;
+
+    if (current -> next == NULL){
+        (current -> previous) -> next = NULL;
+    }
+    else {
+        (current -> previous) -> next = current -> next;
+        (current -> next) -> previous = current -> previous;
+    }
+
+    free(current);
+    current = NULL;
+
     return true;
 }
 
