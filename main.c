@@ -29,6 +29,7 @@ struct point * addToHead(struct point **list, int val_x, int val_y){
     }
     else {
         NewNode -> next = *list;
+        (*list) -> previous = NewNode;
         *list = NewNode;
     }
     return NewNode;
@@ -66,7 +67,7 @@ struct point * addAtPos(struct point **list, size_t Pos, int val_x, int val_y){
         return NULL;
     }
 
-    if (((*list == NULL) && (Pos == 0)) || (Pos == 0)){
+    if (Pos == 0){
         return addToHead(list, val_x, val_y);
     }
 
@@ -79,8 +80,6 @@ struct point * addAtPos(struct point **list, size_t Pos, int val_x, int val_y){
         NowPos++;
     }
 
-    if (NowPos < Pos) return NULL;
-
     struct point *NewNode = (struct point*) malloc(sizeof(struct point));
     if (NewNode == NULL){
         return NULL;
@@ -88,6 +87,20 @@ struct point * addAtPos(struct point **list, size_t Pos, int val_x, int val_y){
 
     NewNode -> x = val_x;
     NewNode -> y = val_y;
+
+    if (NowPos + 1 == Pos && current->next == NULL) {
+        current -> next = NewNode;
+        NewNode -> next = NULL;
+        NewNode -> previous = current;
+        return NewNode;
+    }
+
+    if (NowPos < Pos){
+        free(NewNode);
+        NewNode = NULL;
+        return NULL;
+    }
+
     NewNode -> next = current;
     NewNode -> previous = current -> previous;
     (current -> previous) -> next = NewNode;
@@ -95,8 +108,54 @@ struct point * addAtPos(struct point **list, size_t Pos, int val_x, int val_y){
     return NewNode;
 }
 
+struct point * addAfter(struct point **list, int find_x, int find_y, int val_x, int val_y){
+    if (list == NULL || *list == NULL){
+        return NULL;
+    }
+
+    struct point *current = NULL;
+    for (current = *list; current && (current->x != find_x || current->y != find_y); current = current->next);
+    if (current){
+        struct point *NewNode = (struct point*) malloc(sizeof(struct point));
+        if (NewNode == NULL){
+            return NULL;
+        }
+
+        NewNode -> x = val_x;
+        NewNode -> y = val_y;
+
+        if (current -> next == NULL){
+            NewNode -> next = NULL;
+            NewNode -> previous = current;
+            current -> next = NewNode;
+            return NewNode;
+        }
+        else {
+            NewNode -> next = current -> next;
+            (current -> next) -> previous = NewNode;
+            current -> next = NewNode;
+            NewNode -> previous = current;
+            return NewNode;
+        }
+    }
+    return NULL;
+}
+
 int main()
 {
-    printf("Hello World!\n");
+    struct point *head = NULL;
+    for (int i = 0; i < 1; i++){
+        addToHead(&head, i, i);
+    }
+
+    addAtPos(&head, 0, 99, 99);
+
+    struct point *ptrIx = NULL;//Объявили рабочую переменную
+    ptrIx = head; // Устанавливаем ее на начала списка
+
+    while (ptrIx){
+        printf("point(%d,%d) -> ", ptrIx->x, ptrIx->y);
+        ptrIx = ptrIx->next;
+    }
     return 0;
 }
