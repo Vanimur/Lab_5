@@ -296,7 +296,7 @@ bool clear(struct point **list) {
 
 void printList(struct point **list) {
     if (list == NULL || *list == NULL) {
-        printf("List empty.\n");
+        printf("List empty.\n\n");
         return;
     }
 
@@ -319,18 +319,102 @@ void printList(struct point **list) {
 
         current = current->previous;
     }
-    printf("\n");
+    printf("\n\n");
 }
 
 int main()
 {
     struct point *head = NULL;
-    for (int i = 0; i < 1; i++){
-        addToHead(&head, i, i);
-    }
+    // for (int i = 0; i < 1; i++){
+    //     addToHead(&head, i, i);
+    // }
 
-    addAtPos(&head, 0, 99, 99);
+    // addAtPos(&head, 0, 99, 99);
 
+    // printList(&head);
+
+    printf("Empty Add:\n");
+    addToHead(&head, 1, 11);
     printList(&head);
+    clear(&head);
+
+    printf("Basic list:\n");
+    addToTail(&head, 20, 20);
+    addToHead(&head, 10, 10);
+    addToTail(&head, 30, 30);
+    printList(&head);
+
+    printf("Add to Pos:\n");
+    addAtPos(&head, 0, 5, 5); // начало
+    addAtPos(&head, 2, 15, 15); // середина
+    addAtPos(&head, 5, 40, 40); // хвост
+    addAtPos(&head, 100, 999, 999); // несуществующая
+    printList(&head);
+
+    printf("Add after:\n");
+    addAfter(&head, 5, 5, 7, 7);   // после первого
+    addAfter(&head, 15, 15, 17, 17); // посередине
+    addAfter(&head, 40, 40, 45, 45); // хвост
+    printList(&head);
+
+    printf("Add Before:\n");
+    addBefore(&head, 5, 5, 3, 3);   // перед первым
+    addBefore(&head, 17, 17, 16, 16); // посередине
+    printList(&head);
+
+    printf("Find:\n");
+    struct point *found = Find(&head, 17, 17);
+    if (found != NULL) printf("Find: (%d, %d)\n", found->x, found->y);
+    if (Find(&head, 999, 999) == NULL) printf("Not found\n\n\n");
+
+    printf("=====DELETE=====\n");
+    delHead(&head);
+    delTeil(&head);
+    printList(&head);
+
+    printf("Del Pos (first):\n");
+    delPos(&head, 0);
+    printList(&head);
+
+    printf("Del Pos (middle):\n");
+    delPos(&head, 3);
+    printList(&head);
+
+    printf("Del Pos (teil):\n");
+    delPos(&head, 6);
+    printList(&head);
+
+    if (delPos(&head, 100) == false) printf("Non-existent delele: Correct\n\n");
+
+    printf("Del Node (first):\n");
+    delNode(&head, 7, 7);
+    printList(&head);
+
+    printf("Del Node (middle):\n");
+    delNode(&head, 15, 15);
+    printList(&head);
+
+    printf("Del Node (teil):\n");
+    delNode(&head, 30, 30);
+    printList(&head);
+
+    if (delNode(&head, 999, 999) == false) printf("Non-existent delele: Correct\n\n");
+
+    printf("Clear List:\n");
+    clear(&head);
+    printList(&head);
+
+    addToHead(&head, 100, 100);
+    printList(&head);
+
+    delTeil(&head);
+    printf("Del One Teil:\n");
+    printList(&head);
+
+    addToHead(&head, 200, 200);
+    delHead(&head);
+    printf("Del One Head:\n");
+    printList(&head);
+
     return 0;
 }
