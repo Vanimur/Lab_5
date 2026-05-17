@@ -203,6 +203,26 @@ bool delHead(struct point **list){
     return true;
 }
 
+bool delTeil(struct point **list){
+    if (list == NULL || *list == NULL){
+        return false;
+    }
+
+    struct point *current;
+    for (current = *list; current -> next; current = current->next);
+
+    if (current -> previous != NULL){
+        (current -> previous) -> next = NULL;
+    }
+    else {
+        *list = NULL;
+    }
+
+    free(current);
+    current = NULL;
+    return true;
+}
+
 int main()
 {
     struct point *head = NULL;
