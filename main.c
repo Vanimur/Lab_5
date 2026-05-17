@@ -170,6 +170,20 @@ struct point * addBefore(struct point **list, int find_x, int find_y, int val_x,
     return NULL;
 }
 
+struct point * Find(struct point **list, int x, int y){
+    if (list == NULL || *list == NULL){
+        return NULL;
+    }
+
+    struct point *current = NULL;
+    for (current = *list; current && (current->x != x || current->y != y); current = current->next);
+
+    if (current){
+        return current;
+    }
+    return NULL;
+}
+
 int main()
 {
     struct point *head = NULL;
