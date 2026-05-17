@@ -294,6 +294,34 @@ bool clear(struct point **list) {
     return true;
 }
 
+void printList(struct point **list) {
+    if (list == NULL || *list == NULL) {
+        printf("List empty.\n");
+        return;
+    }
+
+    struct point *current = *list;
+    struct point *last = NULL;
+
+    while (current != NULL) {
+        printf("(%d, %d)", current->x, current->y);
+        if (current->next != NULL) printf(" -> ");
+
+        last = current;
+        current = current->next;
+    }
+    printf("\n-------------------------------\n");
+
+    current = last;
+    while (current != NULL) {
+        printf("(%d, %d)", current->x, current->y);
+        if (current->previous != NULL) printf(" -> ");
+
+        current = current->previous;
+    }
+    printf("\n");
+}
+
 int main()
 {
     struct point *head = NULL;
@@ -303,12 +331,6 @@ int main()
 
     addAtPos(&head, 0, 99, 99);
 
-    struct point *ptrIx = NULL;//Объявили рабочую переменную
-    ptrIx = head; // Устанавливаем ее на начала списка
-
-    while (ptrIx){
-        printf("point(%d,%d) -> ", ptrIx->x, ptrIx->y);
-        ptrIx = ptrIx->next;
-    }
+    printList(&head);
     return 0;
 }
