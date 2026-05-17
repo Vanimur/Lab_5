@@ -257,6 +257,33 @@ bool delPos(struct point **list, size_t pos){
     return true;
 }
 
+bool delNode(struct point **list, int find_x, int find_y){
+    if (list == NULL || *list == NULL){
+        return false;
+    }
+
+    struct point *current = NULL;
+    for (current = *list; current && (current->x != find_x || current->y != find_y); current = current->next);
+
+    if (current){
+        if (current == *list) return delHead(list);
+
+        if (current -> next == NULL){
+            (current -> previous) -> next = NULL;
+        }
+        else {
+            (current -> previous) -> next = current -> next;
+            (current -> next) -> previous = current -> previous;
+        }
+
+        free(current);
+        current = NULL;
+
+        return true;
+    }
+    return false;
+}
+
 int main()
 {
     struct point *head = NULL;
